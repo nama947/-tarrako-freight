@@ -23,7 +23,7 @@ export const ContactSection: React.FC = () => {
     setErrorMessage(null);
 
     try {
-      const response = await fetch('https://formspree.io/f/mjywvwgd', {
+      const response = await fetch('https://formspree.io/f/xwlodngb', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -176,7 +176,7 @@ export const ContactSection: React.FC = () => {
                 </div>
               ) : (
                 <form
-                  action="https://formspree.io/f/mjywvwgd"
+                  action="https://formspree.io/f/xwlodngb"
                   method="POST"
                   onSubmit={handleSubmit}
                   className="space-y-5"

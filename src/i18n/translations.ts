@@ -426,7 +426,7 @@ export const translations = {
       legalNotice: 'Avís legal',
       privacy: 'Privacitat',
       cookies: 'Cookies',
-      versionText: 'Versió 2.3 · 18 de novembre de 2026',
+      versionText: 'Versió 2.4 · 30 de novembre de 2026',
     },
     legalModals: {
       header: 'Document Legal Fictici · Àmbit Estudiantil',
@@ -930,7 +930,7 @@ export const translations = {
       legalNotice: 'Aviso legal',
       privacy: 'Privacidad',
       cookies: 'Cookies',
-      versionText: 'Versión 2.3 · 18 de noviembre de 2026',
+      versionText: 'Versión 2.4 · 30 de noviembre de 2026',
     },
     legalModals: {
       header: 'Documento Legal Ficticio · Ámbito Estudiantil',
@@ -1434,7 +1434,7 @@ export const translations = {
       legalNotice: 'Legal notice',
       privacy: 'Privacy policy',
       cookies: 'Cookies policy',
-      versionText: 'Version 2.3 · November 18, 2026',
+      versionText: 'Version 2.4 · November 30, 2026',
     },
     legalModals: {
       header: 'Fictitious Legal Notice · Student Project',
