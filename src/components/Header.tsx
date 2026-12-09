@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Menu, X, ArrowRight, User } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageSelector } from './LanguageSelector';
 
@@ -117,15 +118,24 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
           })}
         </nav>
 
-        {/* Action: Language Selector + Demana Pressupost + Mobile Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* Action: Language Selector + Àrea clients + Demana Pressupost + Mobile Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <LanguageSelector />
+
+          {/* Àrea clients Button (hidden on tiny <sm mobile bar, shown in mobile drawer; visible from sm) */}
+          <Link
+            to="/login"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-blue-100 bg-[#3B5B85]/25 hover:bg-[#3B5B85]/45 rounded-lg border border-[#3B5B85]/60 transition-all whitespace-nowrap"
+          >
+            <User className="w-3.5 h-3.5 text-blue-300" />
+            <span>{t.nav.areaClients}</span>
+          </Link>
 
           {/* Demana pressupost CTA Button (hidden on mobile, visible from sm) */}
           <button
             type="button"
             onClick={handleQuoteClick}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-lg shadow-lg shadow-red-950/50 transition-all cursor-pointer border border-red-400/50 whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-lg shadow-lg shadow-red-950/50 transition-all cursor-pointer border border-red-400/50 whitespace-nowrap"
           >
             <span>{t.nav.demanaPressupost}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -192,8 +202,17 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
             })}
           </div>
 
-          {/* Mobile Quote CTA */}
-          <div className="pt-2">
+          {/* Mobile Client Area & Quote CTA */}
+          <div className="pt-2 space-y-2">
+            <Link
+              to="/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-2.5 px-4 rounded-xl font-bold text-xs text-blue-100 bg-[#3B5B85]/30 hover:bg-[#3B5B85]/50 border border-[#3B5B85]/60 flex items-center justify-center gap-2 transition-colors"
+            >
+              <User className="w-4 h-4 text-blue-300" />
+              <span>{t.nav.areaClients}</span>
+            </Link>
+
             <button
               type="button"
               onClick={handleQuoteClick}
