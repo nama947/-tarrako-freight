@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
       {/* Top subtle cyber tech line */}
       <div className="h-[2px] w-full bg-gradient-to-r from-red-600 via-blue-500/80 to-red-600" />
 
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand with Logo */}
         <a
           href="#inici"
@@ -64,8 +64,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
                 FREIGHT
               </span>
             </span>
-            {/* Subtle sublabel visible from md: */}
-            <span className="hidden md:block text-[9px] text-slate-400 font-mono tracking-wider whitespace-nowrap leading-tight mt-0.5">
+            {/* Subtle sublabel visible at md/lg and 2xl+ so xl (1280px) stays uncrowded */}
+            <span className="hidden md:block xl:hidden 2xl:block text-[9px] text-slate-400 font-mono tracking-wider whitespace-nowrap leading-tight mt-0.5">
               {t.nav.sublabelPort}
             </span>
           </div>
@@ -73,12 +73,12 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
 
         {/* Desktop Navigation Bar */}
         <nav
-          className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5 text-xs font-semibold tracking-wide min-w-0"
+          className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1 text-[11px] 2xl:text-xs font-semibold tracking-wide min-w-0"
           aria-label="Navegació principal"
         >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
-            const classes = `px-2 2xl:px-3 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap relative group ${
+            const classes = `px-2 2xl:px-2.5 py-1.5 2xl:py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap relative group ${
               isActive
                 ? 'text-white bg-red-950/60 border border-red-500/60 shadow-sm shadow-red-950/40 font-bold'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900/80'
@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
           {/* Àrea clients Button (hidden on tiny <sm mobile bar, shown in mobile drawer; visible from sm) */}
           <Link
             to="/login"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-blue-100 bg-[#3B5B85]/25 hover:bg-[#3B5B85]/45 rounded-lg border border-[#3B5B85]/60 transition-all whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 2xl:py-2 text-[11px] 2xl:text-xs font-bold text-blue-100 bg-[#3B5B85]/25 hover:bg-[#3B5B85]/45 rounded-lg border border-[#3B5B85]/60 transition-all whitespace-nowrap"
           >
             <User className="w-3.5 h-3.5 text-blue-300" />
             <span>{t.nav.areaClients}</span>
@@ -135,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
           <button
             type="button"
             onClick={handleQuoteClick}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-lg shadow-lg shadow-red-950/50 transition-all cursor-pointer border border-red-400/50 whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 2xl:py-2 text-[11px] 2xl:text-xs font-bold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-lg shadow-lg shadow-red-950/50 transition-all cursor-pointer border border-red-400/50 whitespace-nowrap"
           >
             <span>{t.nav.demanaPressupost}</span>
             <ArrowRight className="w-3.5 h-3.5" />
