@@ -2,7 +2,11 @@ import React from 'react';
 import { Anchor, Ship, ShieldCheck, Truck, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export const HowItWorks: React.FC = () => {
+interface HowItWorksProps {
+  onNavigate?: (sectionId: string) => void;
+}
+
+export const HowItWorks: React.FC<HowItWorksProps> = ({ onNavigate }) => {
   const { t } = useLanguage();
 
   const stepIcons = [
@@ -83,6 +87,12 @@ export const HowItWorks: React.FC = () => {
           </div>
           <a
             href="#calculadora"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('calculadora');
+              }
+            }}
             className="text-xs font-bold text-red-400 hover:text-red-300 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
           >
             <span>Calcula el cost del teu viatge</span>

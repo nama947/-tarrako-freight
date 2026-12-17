@@ -29,6 +29,8 @@ export const translations = {
       sublabelPort: 'PORT DE TARRAGONA · VEHICLES PER MAR',
       openMenu: 'Obrir menú',
       closeMenu: 'Tancar menú',
+      prevSection: 'Anterior',
+      nextSection: 'Següent',
     },
     hero: {
       headline: 'Portem el teu vehicle per mar, de la fàbrica fins a Tarragona.',
@@ -600,6 +602,8 @@ export const translations = {
       sublabelPort: 'PUERTO DE TARRAGONA · VEHÍCULOS POR MAR',
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
+      prevSection: 'Anterior',
+      nextSection: 'Siguiente',
     },
     hero: {
       headline: 'Llevamos tu vehículo por mar, desde la fábrica hasta Tarragona.',
@@ -1171,6 +1175,8 @@ export const translations = {
       sublabelPort: 'PORT OF TARRAGONA · VEHICLES BY SEA',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
+      prevSection: 'Previous',
+      nextSection: 'Next',
     },
     hero: {
       headline: 'We move your vehicle by sea, from the factory straight to Tarragona.',

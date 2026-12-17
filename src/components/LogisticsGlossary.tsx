@@ -2,7 +2,11 @@ import React, { useState, useMemo } from 'react';
 import { Search, X, BookOpen, ExternalLink, HelpCircle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export const LogisticsGlossary: React.FC = () => {
+interface LogisticsGlossaryProps {
+  onNavigate?: (sectionId: string) => void;
+}
+
+export const LogisticsGlossary: React.FC<LogisticsGlossaryProps> = ({ onNavigate }) => {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -173,6 +177,12 @@ export const LogisticsGlossary: React.FC = () => {
           </div>
           <a
             href="#contacte"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('contacte');
+              }
+            }}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-red-600 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer border border-slate-700 hover:border-red-500"
           >
             <span>Preguntar a un assessor</span>

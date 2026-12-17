@@ -2,10 +2,18 @@ import React from 'react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onNavigate?: (sectionId: string) => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const { t } = useLanguage();
 
   const handleScrollTo = (id: string) => {
+    if (onNavigate) {
+      onNavigate(id);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });

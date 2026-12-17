@@ -7,7 +7,8 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom';
-import { LanguageProvider } from './i18n/LanguageContext';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
@@ -23,67 +24,45 @@ import { Tracking } from './components/Tracking';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 
+const SECTION_ORDER = [
+  'inici',
+  'com-funciona',
+  'serveis',
+  'calculadora',
+  'qui-som',
+  'blog',
+  'glossari',
+  'contacte',
+] as const;
+
+type SectionId = (typeof SECTION_ORDER)[number];
+
 const PublicLayout: React.FC<{ isTrackingPage?: boolean }> = ({ isTrackingPage = false }) => {
+  const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [activeSection, setActiveSection] = useState<string>(
-    isTrackingPage ? 'seguiment' : 'inici'
-  );
+  const [activeSection, setActiveSection] = useState<string>(() => {
+    if (isTrackingPage) return 'seguiment';
+    const hashId = location.hash.replace('#', '') as SectionId;
+    return SECTION_ORDER.includes(hashId) ? hashId : 'inici';
+  });
 
-  // Scroll to hash section if coming from /dashboard or /tracking (e.g. /#contacte)
-  useEffect(() => {
-    if (!isTrackingPage && location.hash) {
-      const targetId = location.hash.replace('#', '');
-      setTimeout(() => {
-        const element = document.getElementById(targetId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-          setActiveSection(targetId);
-        }
-      }, 80);
-    }
-  }, [isTrackingPage, location.hash]);
-
-  // Scroll spy effect: dynamically updates the active navigation tab based on scroll position
+  // Sync active section when URL hash or route changes (e.g. /#contacte from /dashboard or /tracking)
   useEffect(() => {
     if (isTrackingPage) {
       setActiveSection('seguiment');
       return;
     }
 
-    const sectionIds = [
-      'inici',
-      'com-funciona',
-      'serveis',
-      'calculadora',
-      'qui-som',
-      'blog',
-      'glossari',
-      'contacte',
-    ];
-
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const id = sectionIds[i];
-        const element = document.getElementById(id);
-        if (element) {
-          const top = element.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isTrackingPage]);
+    const hashId = location.hash.replace('#', '') as SectionId;
+    if (SECTION_ORDER.includes(hashId)) {
+      setActiveSection(hashId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (!location.hash && activeSection === 'seguiment') {
+      setActiveSection('inici');
+    }
+  }, [isTrackingPage, location.hash, activeSection]);
 
   const handleNavigate = (sectionId: string) => {
     if (sectionId === 'seguiment') {
@@ -94,16 +73,51 @@ const PublicLayout: React.FC<{ isTrackingPage?: boolean }> = ({ isTrackingPage =
 
     if (isTrackingPage) {
       navigate(sectionId === 'inici' ? '/' : `/#${sectionId}`);
-      if (sectionId === 'inici') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     setActiveSection(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const sectionLabels: Record<SectionId, string> = {
+    inici: t.nav.inici,
+    'com-funciona': t.nav.comFunciona,
+    serveis: t.nav.serveis,
+    calculadora: t.nav.calculadora,
+    'qui-som': t.nav.quiSom,
+    blog: t.nav.blog,
+    glossari: t.nav.glossari,
+    contacte: t.nav.contacte,
+  };
+
+  const currentIdx = SECTION_ORDER.indexOf(activeSection as SectionId);
+  const prevSection = currentIdx > 0 ? SECTION_ORDER[currentIdx - 1] : null;
+  const nextSection =
+    currentIdx >= 0 && currentIdx < SECTION_ORDER.length - 1
+      ? SECTION_ORDER[currentIdx + 1]
+      : null;
+
+  const renderActiveSection = () => {
+    switch (activeSection) {
+      case 'com-funciona':
+        return <HowItWorks onNavigate={handleNavigate} />;
+      case 'serveis':
+        return <ServicesStorefront onNavigate={handleNavigate} />;
+      case 'calculadora':
+        return <SimpleCalculator onNavigate={handleNavigate} />;
+      case 'qui-som':
+        return <AboutUs />;
+      case 'blog':
+        return <BlogSection />;
+      case 'glossari':
+        return <LogisticsGlossary onNavigate={handleNavigate} />;
+      case 'contacte':
+        return <ContactSection />;
+      case 'inici':
+      default:
+        return <Hero onNavigate={handleNavigate} />;
     }
   };
 
@@ -112,42 +126,88 @@ const PublicLayout: React.FC<{ isTrackingPage?: boolean }> = ({ isTrackingPage =
       {/* 1. Single Authoritative Header with Language Selector & Demana Pressupost */}
       <Header activeSection={activeSection} onNavigate={handleNavigate} />
 
-      <main className="flex-1 w-full max-w-full overflow-x-hidden">
+      <main className="flex-1 w-full max-w-full overflow-x-hidden flex flex-col justify-between">
         {isTrackingPage ? (
           <Tracking onBackHome={() => handleNavigate('inici')} />
         ) : (
           <>
-            {/* 2. INICI (Hero) */}
-            <Hero />
+            {/* Active Section View */}
+            <div key={activeSection} className="flex-1 animate-fadeIn">
+              {renderActiveSection()}
+            </div>
 
-            {/* 3. COM FUNCIONA (4 Passos) */}
-            <HowItWorks />
+            {/* Bottom Section Stepper / Button Navigation Bar */}
+            <div className="w-full bg-[#070b14] border-t border-slate-800/80 py-5">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                {/* Previous Section Button */}
+                <div className="w-full sm:w-auto flex justify-start">
+                  {prevSection ? (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate(prevSection)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 hover:text-white transition-all cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4 text-red-500 shrink-0" />
+                      <span>
+                        {t.nav.prevSection}: {sectionLabels[prevSection]}
+                      </span>
+                    </button>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
+                </div>
 
-            {/* 4. SERVEIS (3 Targetes) */}
-            <ServicesStorefront />
+                {/* Quick Section Buttons / Dots */}
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  {SECTION_ORDER.map((id, idx) => {
+                    const isCurrent = id === activeSection;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => handleNavigate(id)}
+                        title={sectionLabels[id]}
+                        aria-label={sectionLabels[id]}
+                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                          isCurrent
+                            ? 'bg-red-600 text-white border border-red-400/50 shadow-sm shadow-red-950/60'
+                            : 'bg-slate-900/90 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700'
+                        }`}
+                      >
+                        <span className="hidden md:inline">{sectionLabels[id]}</span>
+                        <span className="md:hidden">{idx + 1}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-            {/* 5. CALCULADORA DE PREU (Senzilla) */}
-            <SimpleCalculator />
-
-            {/* 6. QUI SOM (Valors, Línia de temps, Equip) */}
-            <AboutUs />
-
-            {/* 7. BLOG (3 Articles) */}
-            <BlogSection />
-
-            {/* 8. GLOSSARI (14 Termes clau + Cercador) */}
-            <LogisticsGlossary />
-
-            {/* 9. CONTACTE (Port de Tarragona + Formulari) */}
-            <ContactSection />
+                {/* Next Section Button */}
+                <div className="w-full sm:w-auto flex justify-end">
+                  {nextSection ? (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate(nextSection)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-end gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:bg-red-700 border border-red-400/50 shadow-lg shadow-red-950/50 text-xs font-bold text-white transition-all cursor-pointer"
+                    >
+                      <span>
+                        {t.nav.nextSection}: {sectionLabels[nextSection]}
+                      </span>
+                      <ChevronRight className="w-4 h-4 shrink-0" />
+                    </button>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
+                </div>
+              </div>
+            </div>
           </>
         )}
       </main>
 
-      {/* 10. FOOTER (Fosc, Àmbit estudiantil, Imatges IA, Textos legals) */}
+      {/* Footer */}
       <Footer />
 
-      {/* 11. ASSISTENT DE PREGUNTES FREQÜENTS (FAQ flotant interactiu sense IA) */}
+      {/* FAQ Assistant */}
       <FaqAssistant onGoToContact={() => handleNavigate('contacte')} />
     </div>
   );

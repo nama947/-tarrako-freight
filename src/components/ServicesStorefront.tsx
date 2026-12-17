@@ -3,11 +3,19 @@ import { Check, ArrowRight, FileText, FileDown } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SpecSheetModal, ServiceCardData } from './SpecSheetModal';
 
-export const ServicesStorefront: React.FC = () => {
+interface ServicesStorefrontProps {
+  onNavigate?: (sectionId: string) => void;
+}
+
+export const ServicesStorefront: React.FC<ServicesStorefrontProps> = ({ onNavigate }) => {
   const { t } = useLanguage();
   const [activeSpecCard, setActiveSpecCard] = useState<ServiceCardData | null>(null);
 
   const handleQuoteClick = () => {
+    if (onNavigate) {
+      onNavigate('contacte');
+      return;
+    }
     const el = document.getElementById('contacte');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });

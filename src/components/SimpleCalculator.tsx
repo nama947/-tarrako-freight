@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Car, Truck, Minus, Plus, ArrowRight, ShieldCheck, MapPin } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export const SimpleCalculator: React.FC = () => {
+interface SimpleCalculatorProps {
+  onNavigate?: (sectionId: string) => void;
+}
+
+export const SimpleCalculator: React.FC<SimpleCalculatorProps> = ({ onNavigate }) => {
   const { t, formatPrice } = useLanguage();
 
   const [selectedOrigin, setSelectedOrigin] = useState<string>('SHA');
@@ -27,6 +31,10 @@ export const SimpleCalculator: React.FC = () => {
   };
 
   const handleRequestQuote = () => {
+    if (onNavigate) {
+      onNavigate('contacte');
+      return;
+    }
     const el = document.getElementById('contacte');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
