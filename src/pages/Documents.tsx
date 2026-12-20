@@ -66,6 +66,7 @@ interface GroupedInvoice {
   data: string;
   usuari: string;
   fpagament: string;
+  estat: string;
   albarans: string[];
   client: UserFiscalData | null;
   lines: InvoiceLine[];
@@ -418,6 +419,44 @@ function getRoleBadgeStyle(role: string): string {
   return 'bg-[#3B5B85]/30 text-blue-200 border-[#3B5B85]/70';
 }
 
+function getInvoiceStatusBadge(estat: string, variant: 'dark' | 'light'): {
+  className: string;
+  dotClass: string;
+} {
+  const norm = normalizeKey(estat);
+  if (norm === 'pagada' || norm === 'paid') {
+    return variant === 'dark'
+      ? {
+          className: 'bg-emerald-950/70 text-emerald-300 border-emerald-500/50',
+          dotClass: 'bg-emerald-400',
+        }
+      : {
+          className: 'bg-emerald-50 text-emerald-700 border-emerald-300',
+          dotClass: 'bg-emerald-500',
+        };
+  }
+  if (norm === 'pendent' || norm === 'pendiente' || norm === 'pending') {
+    return variant === 'dark'
+      ? {
+          className: 'bg-red-950/70 text-red-300 border-[#DC2626]/50',
+          dotClass: 'bg-[#DC2626]',
+        }
+      : {
+          className: 'bg-red-50 text-red-700 border-red-300',
+          dotClass: 'bg-[#DC2626]',
+        };
+  }
+  return variant === 'dark'
+    ? {
+        className: 'bg-slate-800/80 text-slate-300 border-slate-600/60',
+        dotClass: 'bg-slate-400',
+      }
+    : {
+        className: 'bg-slate-100 text-slate-700 border-slate-300',
+        dotClass: 'bg-slate-400',
+      };
+}
+
 function isPrivilegedRole(role: string): boolean {
   const norm = normalizeKey(role);
   return norm === 'admin' || norm === 'administrador' || norm === 'treballador';
@@ -507,6 +546,7 @@ export const Documents: React.FC = () => {
 
             const data = pickField(row, ['data', 'fecha', 'date']);
             const fpagament = pickField(row, ['fpagament', 'f_pagament', 'forma_pagament', 'fpago', 'payment']);
+            const estat = pickField(row, ['estat', 'estado', 'status']);
             const concepte = pickField(row, ['concepte', 'concepto', 'descripcio', 'description']);
             const albara = pickField(row, ['albara', 'albarà', 'albaran', 'ref']);
 
@@ -543,6 +583,7 @@ export const Documents: React.FC = () => {
                 data: data || '—',
                 usuari: rowUsuari || '—',
                 fpagament: fpagament || '—',
+                estat,
                 albarans: albara ? [albara] : [],
                 client: clientFiscal,
                 lines: [line],
@@ -556,6 +597,7 @@ export const Documents: React.FC = () => {
               existing.lines.push(line);
               if (existing.data === '—' && data) existing.data = data;
               if (existing.fpagament === '—' && fpagament) existing.fpagament = fpagament;
+              if (!existing.estat && estat) existing.estat = estat;
               if (albara && !existing.albarans.includes(albara)) {
                 existing.albarans.push(albara);
               }
@@ -857,11 +899,24 @@ export const Documents: React.FC = () => {
                           {inv.client?.empresa || inv.client?.nom || inv.usuari}
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono gap-2">
                           <span>{inv.data}</span>
-                          <span>
-                            {inv.lines.length} {txt.linesCount}
-                          </span>
+                          <div className="flex items-center gap-2">
+                            {inv.estat && (() => {
+                              const badge = getInvoiceStatusBadge(inv.estat, 'dark');
+                              return (
+                                <span
+                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold ${badge.className}`}
+                                >
+                                  <span className={`w-1.5 h-1.5 rounded-full ${badge.dotClass}`} />
+                                  <span>{inv.estat}</span>
+                                </span>
+                              );
+                            })()}
+                            <span>
+                              {inv.lines.length} {txt.linesCount}
+                            </span>
+                          </div>
                         </div>
                       </button>
                     );
@@ -927,9 +982,22 @@ export const Documents: React.FC = () => {
                       </div>
 
                       <div className="sm:text-right space-y-1">
-                        <span className="inline-block px-3 py-1 rounded bg-[#070B14] text-white text-xs font-mono font-bold tracking-widest">
-                          {txt.invoiceDocTitle}
-                        </span>
+                        <div className="flex sm:justify-end items-center gap-2 flex-wrap">
+                          {selectedInvoice.estat && (() => {
+                            const badge = getInvoiceStatusBadge(selectedInvoice.estat, 'light');
+                            return (
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono font-bold uppercase tracking-wider ${badge.className}`}
+                              >
+                                <span className={`w-1.5 h-1.5 rounded-full ${badge.dotClass}`} />
+                                <span>{selectedInvoice.estat}</span>
+                              </span>
+                            );
+                          })()}
+                          <span className="inline-block px-3 py-1 rounded bg-[#070B14] text-white text-xs font-mono font-bold tracking-widest">
+                            {txt.invoiceDocTitle}
+                          </span>
+                        </div>
                         <div className="text-2xl font-black text-slate-950 font-mono">
                           {selectedInvoice.numFactura}
                         </div>
