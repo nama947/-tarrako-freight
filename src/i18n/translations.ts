@@ -429,7 +429,7 @@ export const translations = {
       legalNotice: 'Avís legal',
       privacy: 'Privacitat',
       cookies: 'Cookies',
-      versionText: 'Versió 2.4 · 30 de novembre de 2026',
+      versionText: 'Versió 2.5 · 20 de desembre de 2026',
     },
     legalModals: {
       header: 'Document Legal Fictici · Àmbit Estudiantil',
@@ -536,6 +536,7 @@ export const translations = {
       welcomePrefix: 'Benvingut a la teva zona privada, ',
       subtitle: 'Zona privada d’operacions · Port de Tarragona',
       logout: 'Sortir',
+      documentsBtn: 'Factures',
       backWeb: 'Anar a la web',
       profileTitle: 'Perfil d’usuari',
       labels: {
@@ -1002,7 +1003,7 @@ export const translations = {
       legalNotice: 'Aviso legal',
       privacy: 'Privacidad',
       cookies: 'Cookies',
-      versionText: 'Versión 2.4 · 30 de noviembre de 2026',
+      versionText: 'Versión 2.5 · 20 de diciembre de 2026',
     },
     legalModals: {
       header: 'Documento Legal Ficticio · Ámbito Estudiantil',
@@ -1109,6 +1110,7 @@ export const translations = {
       welcomePrefix: 'Bienvenido a tu zona privada, ',
       subtitle: 'Zona privada de operaciones · Puerto de Tarragona',
       logout: 'Salir',
+      documentsBtn: 'Facturas',
       backWeb: 'Ir a la web',
       profileTitle: 'Perfil de usuario',
       labels: {
@@ -1575,7 +1577,7 @@ export const translations = {
       legalNotice: 'Legal notice',
       privacy: 'Privacy policy',
       cookies: 'Cookies policy',
-      versionText: 'Version 2.4 · November 30, 2026',
+      versionText: 'Version 2.5 · December 20, 2026',
     },
     legalModals: {
       header: 'Fictitious Legal Notice · Student Project',
@@ -1682,6 +1684,7 @@ export const translations = {
       welcomePrefix: 'Welcome to your private area, ',
       subtitle: 'Private operations dashboard · Port of Tarragona',
       logout: 'Log out',
+      documentsBtn: 'Invoices',
       backWeb: 'Go to website',
       profileTitle: 'User profile',
       labels: {

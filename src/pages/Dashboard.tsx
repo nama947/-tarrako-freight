@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   Loader2,
   AlertCircle,
+  Receipt,
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageSelector } from '../components/LanguageSelector';
@@ -266,6 +267,14 @@ export const Dashboard: React.FC = () => {
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Link
+              to="/documents"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-blue-100 bg-[#3B5B85]/30 hover:bg-[#3B5B85]/50 border border-[#3B5B85]/70 transition-colors whitespace-nowrap"
+            >
+              <Receipt className="w-3.5 h-3.5 text-blue-300" />
+              <span>{t.dashboard.documentsBtn}</span>
+            </Link>
+
             <Link
               to="/"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition-colors"

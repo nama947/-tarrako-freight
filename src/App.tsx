@@ -23,6 +23,7 @@ import { FaqAssistant } from './components/FaqAssistant';
 import { Tracking } from './components/Tracking';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
+import { Documents } from './pages/Documents';
 
 const SECTION_ORDER = [
   'inici',
@@ -222,6 +223,7 @@ export default function App() {
           <Route path="/tracking" element={<PublicLayout isTrackingPage={true} />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/documents" element={<Documents />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
