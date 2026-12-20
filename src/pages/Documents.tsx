@@ -752,19 +752,6 @@ export const Documents: React.FC = () => {
             </h1>
             <p className="text-xs sm:text-sm text-slate-400">{txt.pageSubtitle}</p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {selectedInvoice && (
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#DC2626] hover:bg-red-500 active:bg-red-700 border border-red-400/50 shadow-lg shadow-red-950/60 transition-all cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>{txt.printPdf}</span>
-              </button>
-            )}
-          </div>
         </section>
 
         {/* Summary KPIs (Hidden when printing) */}
